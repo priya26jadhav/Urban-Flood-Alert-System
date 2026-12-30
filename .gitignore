@@ -1,0 +1,5 @@
+.env
+data/recipients.csv
+__pycache__/
+.pytest_cache/
+.venv/
