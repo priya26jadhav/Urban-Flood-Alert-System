@@ -1,35 +1,27 @@
 # Urban Flood Alert System
 
-A Streamlit app that estimates flood probability from 20 environmental, infrastructure
-and planning scores, assigns an alert level, and notifies registered recipients by
-email (Gmail) and SMS (Twilio).
+A prototype that uses machine learning to estimate flood probability and prepare alerts for areas of Nashik.
 
-> Demonstration project. It is not a real flood warning system.
+## Overview
+The system takes 20 environmental, infrastructure and planning factors, such as monsoon intensity, drainage systems, deforestation, urbanization and dam quality. It predicts a flood probability, assigns an alert level and can notify the residents registered for the selected area by email and SMS.
 
-## Run
-    python -m venv .venv
-    source .venv/bin/activate        # Windows: .venv\Scripts\activate
-    pip install -r requirements.txt
-    streamlit run app.py
+## Features
+- **Flood probability prediction** from 20 risk factors
+- **Model comparison** between Linear Regression and Random Forest on unseen data
+- **Three alert levels:** Yellow, Orange and Red
+- **Location-based alerts** for areas of Nashik
+- **Email and SMS notifications** using Gmail and the Twilio API
+- **Safe dry-run mode** that previews alerts without sending them
+- **Interactive dashboard** built with Streamlit
 
-Tests: `pytest`
+## How It Works
+1. The model is trained on flood risk data.
+2. The user selects a location and sets the risk factors.
+3. The model predicts the flood probability.
+4. An alert level is assigned based on that probability.
+5. After confirmation, alerts are sent to the registered recipients.
 
-## Alerts
-Dry run is the default. To send for real, copy `.env.example` to `.env`, add your
-credentials, set `ALERTS_LIVE=true`, and copy `data/recipients.example.csv` to
-`data/recipients.csv`. Phone numbers use the +91... format. Only message people who agreed to receive alerts.
-SMS to Indian numbers may need extra Twilio/DLT registration.
+## Tech Stack
+Python, pandas, scikit-learn, Streamlit, Gmail, Twilio API
 
-## Model
-Linear Regression and Random Forest are compared on a 20% held-out split.
-
-## Limitations
-- In this dataset the target is exactly `0.005 * sum(20 features)`, which indicates
-  synthetic data. Linear Regression therefore scores a perfect R². This does **not**
-  show real-world forecasting accuracy.
-- Location names (areas of Nashik) are labels in the data, not measured geography.
-- Alert thresholds (0.54 / 0.57 / 0.60) are chosen for demonstration.
-- No live sensor or weather feed; inputs are entered with sliders.
-
-## Next steps
-Use real rainfall and river-level data, and validate against past flood events.
+*This is a demonstration project and not an official flood warning service.*
